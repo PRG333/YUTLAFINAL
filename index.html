@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>صدقة جارية — الحاج بسام كامل البظ ومحمد بسام البظ</title>
+    <meta name="description" content="صدقة جارية عن روح المرحومين الحاج بسام كامل البظ ومحمد بسام البظ — القرآن الكريم بصوت الشيخ ماهر المعيقلي">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#b89c72',
+                        'primary-foreground': '#ffffff',
+                        background: '#fcfbf8',
+                        card: '#ffffff',
+                        foreground: '#232a35',
+                        muted: '#8492a6',
+                        'muted-foreground': '#5c6b82',
+                        border: '#e8e6df',
+                        header: '#14251d',
+                        cream: '#fcfbf8'
+                    },
+                    fontFamily: {
+                        arabic: ['Amiri', 'serif'],
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #fcfbf8;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b89c72' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .text-arabic {
+            font-family: 'Amiri', serif;
+        }
+        
+        .bg-arabesque {
+            background-color: #14251d;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5zM0 20h2v20H0V20zm4 0h2v20H4V20zm4 0h2v20H8V20zm4 0h2v20h-2V20zm4 0h2v20h-2V20zm4 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2z' fill='%23b89c72' fill-opacity='0.06' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .divider-ornament::before, .divider-ornament::after {
+            content: '';
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(252, 251, 248, 0.2), transparent);
+            flex-grow: 1;
+            margin: 0 15px;
+        }
+
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .pb-safe {
+                padding-bottom: calc(env(safe-area-inset-bottom) + 16px) !important;
+            }
+        }
+        
+        /* Audio Player Slider Overrides */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 0;
+            width: 0;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af; 
+        }
+        
+        [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="text-foreground pb-[120px]">
+    <div id="app" v-cloak>
+        <!-- Header Section -->
+        <header class="bg-arabesque text-cream relative overflow-hidden">
+            <!-- Top Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent pointer-events-none"></div>
+            
+            <div class="max-w-3xl mx-auto px-5 pt-12 pb-14 text-center relative z-10">
+                <div class="inline-block px-5 py-1.5 rounded-full border border-primary/40 bg-black/10 text-[12px] tracking-widest mb-7 text-primary font-medium shadow-sm backdrop-blur-sm">
+                    صدقة جارية
+                </div>
+                
+                <h1 class="text-arabic text-4xl sm:text-5xl leading-tight mb-8 text-cream font-bold drop-shadow-md">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h1>
+                
+                <p class="text-sm sm:text-base text-cream/70 mb-7">صدقة جارية عن روح المرحومَين</p>
+                
+                <div class="rounded-2xl border border-primary/20 bg-black/20 px-6 py-8 mb-8 backdrop-blur-md shadow-2xl relative overflow-hidden group hover:border-primary/30 transition-colors duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                    <h2 class="text-arabic text-3xl sm:text-4xl text-cream drop-shadow-sm font-bold">الحاج بسام كامل البظ</h2>
+                    <div class="my-5 divider-ornament">
+                        <span class="text-primary text-xl">۞</span>
+                    </div>
+                    <h2 class="text-arabic text-3xl sm:text-4xl text-cream drop-shadow-sm font-bold">محمد بسام البظ</h2>
+                </div>
+                
+                <p class="text-arabic text-lg sm:text-xl leading-loose text-cream/90 max-w-2xl mx-auto">
+                    اللَّهُمَّ اغْفِرْ لَهُمَا وَارْحَمْهُمَا، وَعَافِهِمَا وَاعْفُ عَنْهُمَا، وَأَكْرِمْ نُزُلَهُمَا، وَوَسِّعْ مُدْخَلَهُمَا، وَاجْعَلْهُمَا مِنْ أَهْلِ الْفِرْدَوْسِ الْأَعْلَى.
+                </p>
+            </div>
+        </header>
+        
+        <!-- Quote Section -->
+        <div class="border-y border-border bg-card shadow-sm relative z-20">
+            <p class="max-w-3xl mx-auto text-arabic text-base sm:text-lg text-center px-6 py-5 text-muted-foreground leading-loose">
+                «إِذَا مَاتَ ابْنُ آدَمَ انْقَطَعَ عَمَلُهُ إِلَّا مِنْ ثَلَاثٍ: صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ»
+            </p>
+        </div>
+
+        <!-- Main Content -->
+        <main class="max-w-3xl mx-auto px-4 sm:px-5 py-10">
+            <div class="flex items-center gap-3 mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-primary"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                <h3 class="font-bold text-2xl text-foreground">سور القرآن الكريم</h3>
+                <span class="mr-auto text-sm text-muted-foreground font-medium bg-border/50 px-3 py-1 rounded-full">{{ filteredSurahs.length }} سورة</span>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="relative mb-8 group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted transition-colors group-focus-within:text-primary"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+                <input v-model="searchQuery" placeholder="ابحث عن سورة..." class="w-full bg-card border-2 border-border rounded-xl pr-12 pl-4 py-3.5 text-base focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/10 transition-all shadow-sm font-medium">
+            </div>
+
+            <!-- Empty State -->
+            <div v-if="filteredSurahs.length === 0" class="text-center py-12 text-muted-foreground bg-card border border-border rounded-2xl shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mx-auto mb-3 text-border"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <p class="text-lg">لا توجد نتائج مطابقة لبحثك</p>
+            </div>
+
+            <!-- Surahs List -->
+            <ul v-else class="rounded-2xl bg-card border border-border shadow-sm overflow-hidden divide-y divide-border">
+                <li v-for="surah in filteredSurahs" :key="surah.index">
+                    <button @click="playSurah(surah)" class="w-full flex items-center gap-4 px-5 py-4 text-right transition-all duration-200 hover:bg-gray-50 focus:outline-none focus:bg-gray-50 group" :class="{'bg-primary/5 hover:bg-primary/5': currentSurah && currentSurah.index === surah.index}">
+                        
+                        <!-- Number Badge / Play Indicator -->
+                        <span class="shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-sm tabular-nums border transition-all duration-300" :class="currentSurah && currentSurah.index === surah.index ? 'bg-primary text-primary-foreground border-primary shadow-md scale-105' : 'bg-background text-muted-foreground border-border group-hover:border-primary/30'">
+                            <!-- Equalizer Animation when playing -->
+                            <span v-if="isPlaying && currentSurah && currentSurah.index === surah.index" class="flex gap-0.5 items-end h-3">
+                                <span class="w-1 bg-white rounded-full animate-[bounce_0.8s_infinite_ease-in-out_alternate]" style="height: 100%"></span>
+                                <span class="w-1 bg-white rounded-full animate-[bounce_0.8s_infinite_ease-in-out_alternate_0.2s]" style="height: 60%"></span>
+                                <span class="w-1 bg-white rounded-full animate-[bounce_0.8s_infinite_ease-in-out_alternate_0.4s]" style="height: 80%"></span>
+                            </span>
+                            <span v-else class="font-medium">{{ surah.index }}</span>
+                        </span>
+                        
+                        <!-- Surah Name -->
+                        <span class="text-arabic text-2xl transition-colors duration-200" :class="currentSurah && currentSurah.index === surah.index ? 'text-primary font-bold' : 'text-foreground group-hover:text-primary'">سورة {{ surah.name }}</span>
+                    </button>
+                </li>
+            </ul>
+
+            <p class="text-arabic text-center text-base text-muted-foreground mt-12 mb-8 leading-loose">
+                رَحِمَهُمَا اللَّهُ رَحْمَةً وَاسِعَةً وَأَسْكَنَهُمَا فَسِيحَ جَنَّاتِهِ
+            </p>
+        </main>
+
+        <!-- Sticky Bottom Audio Player -->
+        <div class="fixed bottom-0 inset-x-0 z-50 border-t border-white/10 bg-header/95 backdrop-blur-xl shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.3)] pb-safe transition-transform duration-500 ease-in-out" :class="currentSurah ? 'translate-y-0' : 'translate-y-full'">
+            <div class="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-4">
+                
+                <!-- Player Header Info -->
+                <div class="flex items-center justify-between mb-3">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-arabic text-xl sm:text-2xl truncate text-cream font-bold">
+                            {{ currentSurah ? 'سورة ' + currentSurah.name : '' }}
+                        </p>
+                        <p class="text-xs sm:text-sm text-primary truncate mt-0.5 font-medium">
+                            الشيخ ماهر المعيقلي
+                            <span v-if="currentSurah" class="mx-1.5 opacity-50">•</span>
+                            <span v-if="currentSurah" class="opacity-80">سورة {{ currentSurah.index }} من 114</span>
+                        </p>
+                    </div>
+                    
+                    <!-- Time Indicator -->
+                    <div class="flex items-center gap-1.5 text-xs sm:text-sm tabular-nums text-cream/70 font-medium tracking-wide bg-white/5 px-2 py-1 rounded-md" dir="ltr">
+                        <span>{{ formatTime(currentTime) }}</span>
+                        <span class="opacity-40">/</span>
+                        <span>{{ formatTime(duration) }}</span>
+                    </div>
+                </div>
+                
+                <!-- Custom Progress Bar -->
+                <div class="relative group cursor-pointer mb-5 h-5 flex items-center" @click="seek" @mousemove="onProgressHover" @mouseleave="hoverTime = null" ref="progressBarContainer">
+                    <div class="w-full h-1.5 bg-black/40 rounded-full overflow-hidden relative">
+                        <!-- Buffered Progress -->
+                        <div class="absolute top-0 left-0 h-full bg-white/10 transition-all duration-300" :style="{ width: (buffered / duration * 100) + '%' }"></div>
+                        <!-- Current Time Progress -->
+                        <div class="absolute top-0 left-0 h-full bg-primary transition-all duration-75 ease-linear relative">
+                            <!-- Glowing edge -->
+                            <div class="absolute right-0 top-0 bottom-0 w-2 bg-white/30 shadow-[0_0_10px_rgba(255,255,255,0.8)]"></div>
+                        </div>
+                    </div>
+                    <!-- Thumb Handle -->
+                    <div class="absolute h-3.5 w-3.5 bg-cream rounded-full top-1/2 -translate-y-1/2 shadow-[0_0_10px_rgba(0,0,0,0.5)] transition-all duration-200 opacity-0 group-hover:opacity-100 scale-50 group-hover:scale-100" :style="{ left: `calc(${(currentTime / duration * 100)}% - 7px)` }"></div>
+                    
+                    <!-- Tooltip -->
+                    <div v-if="hoverTime !== null" class="absolute -top-8 bg-black text-white text-[11px] font-medium px-2.5 py-1 rounded shadow-lg transform -translate-x-1/2 pointer-events-none tabular-nums" :style="{ left: hoverX + 'px' }">
+                        {{ formatTime(hoverTime) }}
+                        <!-- Tooltip Arrow -->
+                        <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 border-solid border-t-black border-t-4 border-x-transparent border-x-4 border-b-0"></div>
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <div class="flex items-center justify-center gap-6 sm:gap-10">
+                    <!-- Rewind 10s -->
+                    <button @click="skip(-10)" class="p-2 sm:p-2.5 rounded-full text-cream/60 hover:text-primary transition-colors focus:outline-none" aria-label="رجوع 10 ثوان" title="رجوع 10 ثوان">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 sm:w-7 sm:h-7"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                    </button>
+                    
+                    <!-- Play / Pause -->
+                    <button @click="togglePlay" :disabled="!currentSurah" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-primary text-header flex items-center justify-center shadow-[0_0_20px_rgba(184,156,114,0.3)] hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 focus:outline-none focus:ring-4 focus:ring-primary/20" aria-label="تشغيل/إيقاف">
+                        <svg v-if="!isPlaying" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 sm:w-8 sm:h-8 ml-1"><path d="M5 3l14 9-14 9V3z"></path></svg>
+                        <svg v-else xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 sm:w-8 sm:h-8"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    </button>
+                    
+                    <!-- Forward 10s -->
+                    <button @click="skip(10)" class="p-2 sm:p-2.5 rounded-full text-cream/60 hover:text-primary transition-colors focus:outline-none" aria-label="تقديم 10 ثوان" title="تقديم 10 ثوان">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 sm:w-7 sm:h-7"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Hidden Audio Element -->
+            <audio ref="audioPlayer" @timeupdate="onTimeUpdate" @loadedmetadata="onLoadedMetadata" @ended="onEnded" @progress="onProgress" :src="currentSurahUrl" preload="metadata"></audio>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, computed, watch, onMounted } = Vue
+
+        createApp({
+            setup() {
+                // Surah Names List
+                const surahsList = [
+                    "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
+                    "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه",
+                    "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم",
+                    "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر",
+                    "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق",
+                    "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
+                    "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج",
+                    "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس",
+                    "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد",
+                    "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات",
+                    "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر",
+                    "المسد", "الإخلاص", "الفلق", "الناس"
+                ].map((name, i) => ({
+                    index: i + 1,
+                    name: name
+                }));
+
+                // Reactive State
+                const surahs = ref(surahsList)
+                const searchQuery = ref('')
+                const currentSurah = ref(null)
+                const isPlaying = ref(false)
+                const currentTime = ref(0)
+                const duration = ref(0)
+                const buffered = ref(0)
+                const audioPlayer = ref(null)
+                const progressBarContainer = ref(null)
+                
+                const hoverTime = ref(null)
+                const hoverX = ref(0)
+
+                // Search Filter
+                const filteredSurahs = computed(() => {
+                    if (!searchQuery.value) return surahs.value
+                    return surahs.value.filter(s => s.name.includes(searchQuery.value))
+                })
+
+                // Generate Audio URL
+                const currentSurahUrl = computed(() => {
+                    if (!currentSurah.value) return ''
+                    // Format number to 3 digits (e.g., 001, 042, 114) for the external mp3quran.net server
+                    const paddedNum = String(currentSurah.value.index).padStart(3, '0')
+                    return `https://server12.mp3quran.net/maher/${paddedNum}.mp3`
+                })
+
+                // Play / Pause Logic
+                const playSurah = (surah) => {
+                    if (currentSurah.value && currentSurah.value.index === surah.index) {
+                        togglePlay()
+                        return
+                    }
+                    currentSurah.value = surah
+                    isPlaying.value = true
+                    currentTime.value = 0
+                    duration.value = 0
+                    // Audio element auto-plays when src changes
+                }
+
+                const togglePlay = () => {
+                    if (!currentSurah.value || !audioPlayer.value) return
+                    
+                    if (isPlaying.value) {
+                        audioPlayer.value.pause()
+                    } else {
+                        audioPlayer.value.play().catch(e => console.error(e))
+                    }
+                    isPlaying.value = !isPlaying.value
+                }
+
+                const skip = (seconds) => {
+                    if (!audioPlayer.value || !currentSurah.value || isNaN(audioPlayer.value.duration)) return
+                    audioPlayer.value.currentTime = Math.max(0, Math.min(audioPlayer.value.duration, audioPlayer.value.currentTime + seconds))
+                }
+
+                // Progress Bar Interactions
+                const seek = (event) => {
+                    if (!audioPlayer.value || !currentSurah.value || duration.value === 0 || isNaN(duration.value)) return
+                    const rect = progressBarContainer.value.getBoundingClientRect()
+                    const x = event.clientX - rect.left
+                    const percentage = Math.max(0, Math.min(1, x / rect.width))
+                    audioPlayer.value.currentTime = percentage * duration.value
+                }
+
+                const onProgressHover = (event) => {
+                    if (!duration.value || isNaN(duration.value)) return
+                    const rect = progressBarContainer.value.getBoundingClientRect()
+                    let x = event.clientX - rect.left
+                    x = Math.max(0, Math.min(x, rect.width))
+                    hoverX.value = x
+                    hoverTime.value = (x / rect.width) * duration.value
+                }
+
+                // Media Events
+                const onTimeUpdate = () => {
+                    if (audioPlayer.value) {
+                        currentTime.value = audioPlayer.value.currentTime || 0
+                    }
+                }
+
+                const onProgress = () => {
+                    if (audioPlayer.value && audioPlayer.value.buffered.length > 0) {
+                        buffered.value = audioPlayer.value.buffered.end(audioPlayer.value.buffered.length - 1)
+                    }
+                }
+
+                const onLoadedMetadata = () => {
+                    if (audioPlayer.value && !isNaN(audioPlayer.value.duration)) {
+                        duration.value = audioPlayer.value.duration
+                    }
+                }
+
+                const onEnded = () => {
+                    isPlaying.value = false
+                    currentTime.value = 0
+                    
+                    // Autoplay next surah
+                    if (currentSurah.value && currentSurah.value.index < 114) {
+                        const nextSurah = surahsList[currentSurah.value.index] // index is 1-based, so this accesses the next array item
+                        playSurah(nextSurah)
+                    }
+                }
+
+                // Utility
+                const formatTime = (seconds) => {
+                    if (!seconds || isNaN(seconds)) return "00:00"
+                    const h = Math.floor(seconds / 3600)
+                    const m = Math.floor((seconds % 3600) / 60)
+                    const s = Math.floor(seconds % 60)
+                    
+                    const mStr = m.toString().padStart(2, '0')
+                    const sStr = s.toString().padStart(2, '0')
+                    
+                    if (h > 0) return `${h}:${mStr}:${sStr}`
+                    return `${mStr}:${sStr}`
+                }
+
+                // Auto-play when source changes
+                watch(currentSurahUrl, () => {
+                    if (audioPlayer.value && isPlaying.value) {
+                        setTimeout(() => {
+                            if (audioPlayer.value) {
+                                audioPlayer.value.play().catch(e => {
+                                    console.error("Audio playback error:", e)
+                                    isPlaying.value = false
+                                })
+                            }
+                        }, 50)
+                    }
+                })
+                
+                // Keyboard shortcuts
+                onMounted(() => {
+                    window.addEventListener('keydown', (e) => {
+                        // Only trigger if not typing in the search input
+                        if (document.activeElement.tagName === 'INPUT') return;
+                        
+                        if (e.code === 'Space') {
+                            e.preventDefault();
+                            togglePlay();
+                        } else if (e.code === 'ArrowRight') {
+                            e.preventDefault();
+                            skip(-10); // RTL logic: Right arrow goes back
+                        } else if (e.code === 'ArrowLeft') {
+                            e.preventDefault();
+                            skip(10); // RTL logic: Left arrow goes forward
+                        }
+                    });
+                });
+
+                return {
+                    surahs,
+                    searchQuery,
+                    filteredSurahs,
+                    currentSurah,
+                    currentSurahUrl,
+                    isPlaying,
+                    currentTime,
+                    duration,
+                    buffered,
+                    audioPlayer,
+                    progressBarContainer,
+                    hoverTime,
+                    hoverX,
+                    playSurah,
+                    togglePlay,
+                    skip,
+                    seek,
+                    onProgressHover,
+                    onTimeUpdate,
+                    onProgress,
+                    onLoadedMetadata,
+                    onEnded,
+                    formatTime
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+</html>
